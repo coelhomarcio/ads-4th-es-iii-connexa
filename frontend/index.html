@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexa - Plataforma de Grupos de Estudo</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Grupos</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button id="btnEntrar">Entrar</button>
+                <button id="btnAbrirRegistro">Registrar</button>
+            </div>
+        </nav>
+        <h1>Connexa</h1>
+    </header>
+    <main>
+        <section class="descricao">
+            <h2>Bem-vindo à Connexa!</h2>
+            <p>Plataforma web para criar, buscar e participar de grupos de estudo universitário de forma estruturada. Conecte-se, interaja e aprenda colaborativamente. Responsiva e fácil de usar!</p>
+        </section>
+        <!-- Modal de registro -->
+        <div id="modalRegistro" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close" id="fecharModal">&times;</span>
+                <h2>Registro de Usuário</h2>
+                <form id="formRegistro" autocomplete="off">
+                    <div class="form-group">
+                        <label for="nome">Nome *</label>
+                        <input type="text" id="nome" name="nome" required>
+                        <span class="erro" id="erro-nome"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="erro" id="erro-email"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="senha">Senha *</label>
+                        <div class="senha-wrapper">
+                            <input type="password" id="senha" name="senha" minlength="8" required>
+                            <button type="button" id="toggleSenha" aria-label="Exibir/ocultar senha">👁️</button>
+                        </div>
+                        <span class="erro" id="erro-senha"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="faculdade">Faculdade</label>
+                        <input type="text" id="faculdade" name="faculdade">
+                    </div>
+                    <div class="form-group">
+                        <label for="curso">Curso</label>
+                        <input type="text" id="curso" name="curso">
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" id="btnRegistrar" disabled>Registrar</button>
+                    </div>
+                    <div class="form-group">
+                        <span class="erro" id="erro-geral"></span>
+                        <span class="sucesso" id="sucesso-geral"></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 Connexa. Projeto acadêmico - Fatec Rubens Lara.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

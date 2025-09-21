@@ -1,0 +1,215 @@
+/* Modal de registro centralizado */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+        display: flex;
+        justify-content: center;
+        justify-items: center;
+        align-items: center;
+        align-content: center;
+    background: rgba(44, 62, 80, 0.55); /* máscara escura */
+    z-index: 1000;
+}
+.modal-content {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    padding: 32px 28px;
+    max-width: 50vw;
+    width: 100%;
+    min-width: 280px;
+    min-height: 200px;
+    animation: modalFadeIn 0.2s;
+    margin: 0;
+    position: relative;
+    overflow-y: auto;
+}
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+.modal .close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    font-size: 1.6em;
+    color: #2d3e50;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+@media (max-width: 900px) {
+    .modal-content {
+        max-width: 70vw;
+        max-height: 70vh;
+        padding: 24px 10px;
+    }
+}
+@media (max-width: 600px) {
+    .modal-content {
+        max-width: 90vw;
+        max-height: 90vh;
+        padding: 12px 2vw;
+    }
+}
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+}
+header {
+    background: #2d3e50;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    position: relative;
+}
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+.auth-buttons {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    display: flex;
+    gap: 10px;
+}
+.auth-buttons button {
+    background: #fff;
+    color: #2d3e50;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 18px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.auth-buttons button:hover {
+    background: #ffb347;
+    color: #fff;
+}
+.menu li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+.menu li a:hover {
+    color: #ffb347;
+}
+main {
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: auto;
+}
+.descricao {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.registro {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 30px;
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+}
+.registro h2 {
+    margin-top: 0;
+    color: #2d3e50;
+}
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.form-group input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.form-group button[type="submit"] {
+    background: #2d3e50;
+    color: #fff;
+    border: none;
+    padding: 10px 0;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.form-group button[type="submit"]:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+.erro {
+    color: #d32f2f;
+    font-size: 0.95em;
+    margin-top: 3px;
+    min-height: 18px;
+}
+.sucesso {
+    color: #388e3c;
+    font-size: 1em;
+    margin-top: 3px;
+    min-height: 18px;
+}
+.senha-wrapper {
+    display: flex;
+    align-items: center;
+}
+.senha-wrapper input {
+    flex: 1;
+}
+#toggleSenha {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    margin-left: 8px;
+    cursor: pointer;
+    color: #2d3e50;
+}
+footer {
+    background: #2d3e50;
+    color: #fff;
+    text-align: center;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+@media (max-width: 600px) {
+    .menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+    main {
+        padding: 20px 5px;
+    }
+    .descricao {
+        padding: 15px;
+    }
+    .registro {
+        padding: 15px;
+    }
+}

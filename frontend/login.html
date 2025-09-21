@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Connexa</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="menu">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="#">Grupos</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button id="btnAbrirRegistro">Registrar</button>
+            </div>
+        </nav>
+        <h1>Connexa</h1>
+    </header>
+    <main>
+        <section class="login">
+            <h2>Entrar</h2>
+            <form id="formLogin" autocomplete="off">
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="erro" id="erro-email"></span>
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha *</label>
+                    <div class="senha-wrapper">
+                        <input type="password" id="senha" name="senha" minlength="8" required>
+                        <button type="button" id="toggleSenha" aria-label="Exibir/ocultar senha">👁️</button>
+                    </div>
+                    <span class="erro" id="erro-senha"></span>
+                </div>
+                <div class="form-group">
+                    <button type="submit" id="btnEntrarLogin">Entrar</button>
+                </div>
+                <div class="form-group">
+                    <span class="erro" id="erro-geral"></span>
+                    <span class="sucesso" id="sucesso-geral"></span>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>Connexa &copy; 2025. Todos os direitos reservados.</p>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+    // Exibir/ocultar senha
+    document.getElementById('toggleSenha').addEventListener('click', function () {
+        const senhaInput = document.getElementById('senha');
+        this.textContent = senhaInput.type === 'password' ? '🙈' : '👁️';
+        senhaInput.type = senhaInput.type === 'password' ? 'text' : 'password';
+    });
+    // Validação simples
+    document.getElementById('formLogin').addEventListener('submit', function(e) {
+        e.preventDefault();
+        // ...implementar integração com backend se necessário...
+        document.getElementById('sucesso-geral').textContent = 'Login realizado (exemplo)!';
+    });
+    </script>
+</body>
+</html>
